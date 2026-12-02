@@ -1,0 +1,157 @@
+{
+  "name": "MicroEarn - CSV and JSON Data Cleaner",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b239f6b8-530a-4b9c-a653-a19a4bd9d053",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/microearn~microearn-data-cleaner/runs",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "waitForFinish",
+              "value": "60"
+            },
+            {
+              "name": "maxTotalChargeUsd",
+              "value": "0.05"
+            },
+            {
+              "name": "memory",
+              "value": "512"
+            },
+            {
+              "name": "timeout",
+              "value": "120"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"content\":\"Name,City\\nMario,Roma\\nMario,Roma\\nAnna,Milano\\n,\\n\",\"inputFormat\":\"csv\",\"outputFormat\":\"json\"}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "id": "a330fc5d-370f-4a1c-906c-e5c327fe30cd",
+      "name": "Run Data Cleaner",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const run = $input.first().json.data;\nif (run.status !== 'SUCCEEDED') {\n  throw new Error('Run not completed successfully: ' + run.status + '. Run ID: ' + run.id);\n}\nreturn [{ json: { storeId: run.defaultKeyValueStoreId } }];"
+      },
+      "id": "7d9cad85-68d3-4150-b76b-e3ec74476e6a",
+      "name": "Validate Run",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ 'https://api.apify.com/v2/key-value-stores/' + $json.storeId + '/records/OUTPUT' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "6cac24bf-3b96-4074-a884-a8d6221592f2",
+      "name": "Retrieve Cleaned Data",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const result = $input.first().json;\nif (result.status !== 'ok') {\n  throw new Error(JSON.stringify(result));\n}\nreturn [{ json: result }];"
+      },
+      "id": "1303ac29-9818-43ae-a4d9-998ffb51e8da",
+      "name": "Validate Output",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Data Cleaner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Data Cleaner": {
+      "main": [
+        [
+          {
+            "node": "Validate Run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Run": {
+      "main": [
+        [
+          {
+            "node": "Retrieve Cleaned Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve Cleaned Data": {
+      "main": [
+        [
+          {
+            "node": "Validate Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": []
+}
