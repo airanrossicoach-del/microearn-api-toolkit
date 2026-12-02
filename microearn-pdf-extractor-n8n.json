@@ -1,0 +1,201 @@
+{
+  "name": "MicroEarn - PDF Text and Table Extractor",
+  "nodes": [
+    {
+      "id": "198a9caf-79dd-4f59-863d-8e6f932dc74b",
+      "name": "Setup and pricing",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -520,
+        -180
+      ],
+      "parameters": {
+        "content": "## PDF extraction with MicroEarn\nCreate an Apify Header Auth credential: Authorization = Bearer YOUR_APIFY_TOKEN. Restrict to api.apify.com and select it in both HTTP nodes. Never embed tokens.\n\nRun the included synthetic PDF or replace pdfBase64 with your own raw Base64 PDF. Text-based PDFs only; no OCR. Maximum 20 MB and 200 pages.\n\nTemplate is free; Actor usage may incur charges ($0.005/page plus $0.001 startup at standard memory). Sample limit: $0.05. Runs exceeding 60 seconds require polling. Review storage retention before uploading sensitive files.",
+        "width": 440,
+        "height": 520
+      }
+    },
+    {
+      "id": "7f7fb5e9-e30b-4f4d-932a-b258031b789d",
+      "name": "Start extraction",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -160
+      ],
+      "parameters": {
+        "content": "## Start and validate run\nLaunch the Actor with a synthetic PDF and check the run status before retrieving results.",
+        "width": 680,
+        "height": 300,
+        "color": 7
+      }
+    },
+    {
+      "id": "773531f2-5deb-49fd-95bd-7c8a74048493",
+      "name": "Retrieve extraction",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        680,
+        -160
+      ],
+      "parameters": {
+        "content": "## Retrieve and validate output\nRead OUTPUT from the run storage and verify successful extraction.",
+        "width": 440,
+        "height": 300,
+        "color": 7
+      }
+    },
+    {
+      "id": "f0e456c3-7045-43e3-b312-a9ba3f90c95c",
+      "name": "When Manually Triggered",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "7eb93a7d-e4d4-474f-9098-39d8b6e87266",
+      "name": "Run PDF Extractor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/microearn~microearn-pdf-intelligence/runs",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "waitForFinish",
+              "value": "60"
+            },
+            {
+              "name": "maxTotalChargeUsd",
+              "value": "0.05"
+            },
+            {
+              "name": "memory",
+              "value": "512"
+            },
+            {
+              "name": "timeout",
+              "value": "120"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"pdfBase64\": \"JVBERi0xLjMKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMSAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0NvbnRlbnRzIDcgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgNiAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgL1RyYW5zIDw8Cgo+PiAKICAvVHlwZSAvUGFnZQo+PgplbmRvYmoKNCAwIG9iago8PAovUGFnZU1vZGUgL1VzZU5vbmUgL1BhZ2VzIDYgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9BdXRob3IgKGFub255bW91cykgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTIwMjE1MTg1NiswMCcwMCcpIC9DcmVhdG9yIChhbm9ueW1vdXMpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MTIwMjE1MTg1NiswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0ICh1bnNwZWNpZmllZCkgL1RpdGxlICh1bnRpdGxlZCkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago2IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgMyAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMTcyCj4+CnN0cmVhbQpHYXJXMFltdUA+J0xkNVtpZjw7U11FWjhrLzxfQ2ptZyM8OClPMHJYOz9OT0U1bUlYOVA8N1FpRXNeQTA+Mic4PmFPbXMpO0lDJDhiOFBiX2skbSQuTWAocGVUYFBJOC90R18yOW8/SFA+Lj9SP0ByaiIwVUJzPFZbYnFDOHBXJD5XP2RDNlhTKExlXTB1SFokLGpGUT9SPzY2bF02R3VZREdbdEg0Xz9ATn4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgOAowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDA5MiAwMDAwMCBuIAowMDAwMDAwMTk5IDAwMDAwIG4gCjAwMDAwMDA0MDIgMDAwMDAgbiAKMDAwMDAwMDQ3MCAwMDAwMCBuIAowMDAwMDAwNzMxIDAwMDAwIG4gCjAwMDAwMDA3OTAgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8MWY3ODFiYjk5Y2FhY2U4NjRjZGJlOTA1OTNiMjcyODU+PDFmNzgxYmI5OWNhYWNlODY0Y2RiZTkwNTkzYjI3Mjg1Pl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA1IDAgUgovUm9vdCA0IDAgUgovU2l6ZSA4Cj4+CnN0YXJ0eHJlZgoxMDUyCiUlRU9GCg==\"}",
+        "options": {
+          "timeout": 90000
+        }
+      }
+    },
+    {
+      "id": "913b4333-cd1e-4611-ba49-f96ead3689ac",
+      "name": "Check PDF Run",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const run = $input.first().json.data;\nif (!run || run.status !== 'SUCCEEDED' || !run.defaultKeyValueStoreId) throw new Error('PDF run not completed successfully: ' + (run?.status ?? 'unknown'));\nreturn [{json:{storeId:run.defaultKeyValueStoreId}}];"
+      }
+    },
+    {
+      "id": "a48622ec-d8ee-47e0-aae3-98cec06b5743",
+      "name": "Fetch PDF Results",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "url": "={{ 'https://api.apify.com/v2/key-value-stores/' + $json.storeId + '/records/OUTPUT' }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "417e5534-f351-4f14-9003-74bacb6282c9",
+      "name": "Verify PDF Output",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const result = $input.first().json;\nif (result.status !== 'ok' || !Number.isInteger(result.pages_processed) || result.pages_processed < 1) throw new Error('PDF extraction failed or invalid output');\nreturn [{json:result}];"
+      }
+    }
+  ],
+  "connections": {
+    "When Manually Triggered": {
+      "main": [
+        [
+          {
+            "node": "Run PDF Extractor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run PDF Extractor": {
+      "main": [
+        [
+          {
+            "node": "Check PDF Run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check PDF Run": {
+      "main": [
+        [
+          {
+            "node": "Fetch PDF Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch PDF Results": {
+      "main": [
+        [
+          {
+            "node": "Verify PDF Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
