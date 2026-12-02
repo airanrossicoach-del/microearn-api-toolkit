@@ -1,4 +1,3 @@
-
 # MicroEarn API Toolkit
 
 Pay-per-use APIs for developers, AI agents and automated workflows.
@@ -27,6 +26,88 @@ An additional $0.001 startup fee applies per run at the standard memory configur
 - Cloud-based execution
 - No external AI dependencies
 - AI agent and workflow integration
+- Four tested n8n workflow templates
+
+## Ready-to-use n8n Workflows
+
+All four workflows were successfully executed on a self-hosted n8n instance on December 2, 2026.
+
+The templates are free to download. Apify API usage may incur charges.
+
+| Workflow | Download | Test status |
+|---|---|---|
+| CSV & JSON Data Cleaner | [Download JSON](https://raw.githubusercontent.com/airanrossicoach-del/microearn-api-toolkit/main/microearn-data-cleaner-n8n-final.json) | Passed |
+| PDF Text & Table Extractor | [Download JSON](https://raw.githubusercontent.com/airanrossicoach-del/microearn-api-toolkit/main/microearn-pdf-extractor-n8n.json) | Passed |
+| Image Converter & Compressor | [Download JSON](https://raw.githubusercontent.com/airanrossicoach-del/microearn-api-toolkit/main/microearn-image-factory-n8n.json) | Passed |
+| Audio Converter | [Download JSON](https://raw.githubusercontent.com/airanrossicoach-del/microearn-api-toolkit/main/microearn-audio-factory-n8n.json) | Passed |
+
+Save the JSON file locally before importing it into n8n.
+
+### Workflow architecture
+
+```text
+Manual Trigger
+    |
+Run MicroEarn Actor
+    |
+Validate Run
+    |
+Retrieve OUTPUT
+    |
+Validate Result
+```
+
+### Setup instructions
+
+1. Download the desired JSON workflow.
+2. Open n8n and create a new workflow.
+3. Select Import from File and import the JSON.
+4. Create an Apify API token with the required permissions.
+5. Create a Header Auth credential in n8n:
+   - Name: Authorization
+   - Value: Bearer YOUR_APIFY_TOKEN
+   - Allowed domain: api.apify.com
+6. Assign the credential to both HTTP Request nodes.
+7. Execute the workflow manually.
+
+Each workflow includes synthetic sample input for testing.
+
+Use a restricted Apify token whenever possible. The token must be allowed to run the selected Actor and access its default run storage.
+
+Never include API tokens directly in exported workflow files.
+
+### Verified n8n integration tests
+
+| Workflow | Successful nodes | Result |
+|---|---|---|
+| Data Cleaner | 5/5 | Passed |
+| PDF Extractor | 5/5 | Passed |
+| Image Converter | 5/5 | Passed |
+| Audio Converter | 5/5 | Passed |
+
+### Data Cleaner test details
+
+| Metric | Result |
+|---|---|
+| Total execution time | 3.961 seconds |
+| Input rows | 4 |
+| Output rows | 2 |
+| Duplicate rows removed | 1 |
+| Empty rows removed | 1 |
+| Output format | JSON |
+
+These results demonstrate successful sample executions, not guaranteed performance for all inputs.
+
+### Pricing and safety
+
+- All four templates are free.
+- Apify usage may incur charges.
+- Configured maximum charge: $0.05 per execution.
+- Manual execution by default.
+- No external AI API required.
+- Runs exceeding the 60-second waiting period require status polling.
+- Review your Apify usage and billing limits before running production workloads.
+- Review storage and retention policies before submitting sensitive information.
 
 ## Quick Start
 
@@ -139,82 +220,6 @@ npx --yes apify-cli api GET \
   key-value-stores/YOUR_STORE_ID/records/OUTPUT
 ```
 
-## Ready-to-use n8n Workflow
-
-Clean, deduplicate and normalize CSV and JSON data directly from n8n using the MicroEarn Data Cleaner API.
-
-[Download the n8n workflow](./microearn-data-cleaner-n8n.json)
-
-### Workflow architecture
-
-```text
-Manual Trigger
-    |
-Run Data Cleaner
-    |
-Validate Run
-    |
-Retrieve Cleaned Data
-    |
-Validate Output
-```
-
-### Setup instructions
-
-1. Download the JSON workflow from this repository.
-2. Open n8n and import the JSON file.
-3. Create an Apify API token with the required permissions.
-4. Create a Header Auth credential in n8n:
-   - Name: Authorization
-   - Value: Bearer YOUR_APIFY_TOKEN
-   - Allowed domain: api.apify.com
-5. Assign the credential to both HTTP Request nodes:
-   - Run Data Cleaner
-   - Retrieve Cleaned Data
-6. Execute the workflow manually.
-
-Use a restricted Apify token whenever possible. The token must be allowed to run the selected Actor and access its default run storage.
-
-Never include API tokens directly in exported workflow files.
-
-### Verified n8n test results
-
-Successfully tested on December 2, 2026.
-
-| Metric | Result |
-|---|---|
-| Workflow nodes | 5/5 successful |
-| Total execution time | 3.961 seconds |
-| Input rows | 4 |
-| Output rows | 2 |
-| Duplicate rows removed | 1 |
-| Empty rows removed | 1 |
-| Output format | JSON |
-| Execution status | Success |
-
-The original workflow was successfully tested using a self-hosted n8n instance. The distributed version requires your own Apify credentials.
-
-### Pricing and safety
-
-- $0.50 per 1,000 processed rows.
-- $0.001 startup fee per run at standard memory configuration.
-- Configured maximum charge: $0.05 per execution.
-- Manual execution by default.
-- No external AI API required.
-- Review your Apify usage and billing limits before running production workloads.
-
-### n8n use cases
-
-- Automated CSV cleaning
-- Duplicate record removal
-- JSON data normalization
-- ETL preprocessing
-- CRM data preparation
-- E-commerce catalog cleaning
-- AI agent data preparation
-
-[Open Data Cleaner on Apify](https://apify.com/microearn/microearn-data-cleaner)
-
 ## AI Agent Integration
 
 MicroEarn Actors can be accessed through Apify's API and compatible MCP integrations.
@@ -230,36 +235,65 @@ Actor identifiers:
 - microearn/microearn-image-factory
 - microearn/microearn-audio-factory
 
-## Workflow Automation
+## Integration Status
 
 | Integration | Status |
 |---|---|
-| Apify REST API via CLI | Tested |
-| n8n Data Cleaner workflow | Tested |
+| Apify REST API via CLI | Tested with Data Cleaner |
+| n8n Data Cleaner | Tested |
+| n8n PDF Extractor | Tested |
+| n8n Image Converter | Tested |
+| n8n Audio Converter | Tested |
 | Python | Integration example available |
 | JavaScript | REST API compatible |
 | Make | Potential integration |
 | Zapier | Potential integration |
-| MCP-compatible AI agents | Available through Apify MCP, external discovery not yet verified |
+| MCP-compatible AI agents | External discovery not yet verified |
 
 ## Use Cases
 
+### Documents and AI
+
 - PDF document extraction
 - RAG data preparation
-- CSV and JSON preprocessing
-- E-commerce image optimization
-- Audio conversion
-- Automated data pipelines
+- Structured document processing
 - AI agent toolchains
+
+### Data processing
+
+- Automated CSV cleaning
+- Duplicate record removal
+- JSON data normalization
+- ETL preprocessing
+- CRM data preparation
+- E-commerce catalog cleaning
+
+### Image processing
+
+- E-commerce image optimization
+- Batch image conversion
+- Image compression
+- Proportional resizing
+- WebP conversion
+
+### Audio processing
+
+- Audio format conversion
+- Podcast preprocessing
+- Sample rate conversion
+- Mono and stereo conversion
+- Audio compression
 
 ## Limitations
 
 - PDF extraction: text-based PDFs, no OCR, maximum 200 pages and 20 MB.
-- Image processing: JPEG, PNG and WebP.
+- Image processing: JPEG, PNG and WebP, up to 10 images per batch.
 - Audio processing: maximum 10 MB and 120 seconds.
 - Image, audio and PDF files are supplied as Base64 input.
+- OGG Opus output uses a 48 kHz sample rate.
 - Lossy media conversion may reduce quality.
 - Review Apify's storage and retention policies before submitting sensitive information.
+- Use only files and data you are authorized to process.
 
 ## Documentation
 
@@ -288,4 +322,3 @@ The underlying MicroEarn processing engines are proprietary and are not included
 ---
 
 **MicroEarn — Small tools for automated workflows.**
-
