@@ -139,6 +139,82 @@ npx --yes apify-cli api GET \
   key-value-stores/YOUR_STORE_ID/records/OUTPUT
 ```
 
+## Ready-to-use n8n Workflow
+
+Clean, deduplicate and normalize CSV and JSON data directly from n8n using the MicroEarn Data Cleaner API.
+
+[Download the n8n workflow](./microearn-data-cleaner-n8n.json)
+
+### Workflow architecture
+
+```text
+Manual Trigger
+    |
+Run Data Cleaner
+    |
+Validate Run
+    |
+Retrieve Cleaned Data
+    |
+Validate Output
+```
+
+### Setup instructions
+
+1. Download the JSON workflow from this repository.
+2. Open n8n and import the JSON file.
+3. Create an Apify API token with the required permissions.
+4. Create a Header Auth credential in n8n:
+   - Name: Authorization
+   - Value: Bearer YOUR_APIFY_TOKEN
+   - Allowed domain: api.apify.com
+5. Assign the credential to both HTTP Request nodes:
+   - Run Data Cleaner
+   - Retrieve Cleaned Data
+6. Execute the workflow manually.
+
+Use a restricted Apify token whenever possible. The token must be allowed to run the selected Actor and access its default run storage.
+
+Never include API tokens directly in exported workflow files.
+
+### Verified n8n test results
+
+Successfully tested on December 2, 2026.
+
+| Metric | Result |
+|---|---|
+| Workflow nodes | 5/5 successful |
+| Total execution time | 3.961 seconds |
+| Input rows | 4 |
+| Output rows | 2 |
+| Duplicate rows removed | 1 |
+| Empty rows removed | 1 |
+| Output format | JSON |
+| Execution status | Success |
+
+The original workflow was successfully tested using a self-hosted n8n instance. The distributed version requires your own Apify credentials.
+
+### Pricing and safety
+
+- $0.50 per 1,000 processed rows.
+- $0.001 startup fee per run at standard memory configuration.
+- Configured maximum charge: $0.05 per execution.
+- Manual execution by default.
+- No external AI API required.
+- Review your Apify usage and billing limits before running production workloads.
+
+### n8n use cases
+
+- Automated CSV cleaning
+- Duplicate record removal
+- JSON data normalization
+- ETL preprocessing
+- CRM data preparation
+- E-commerce catalog cleaning
+- AI agent data preparation
+
+[Open Data Cleaner on Apify](https://apify.com/microearn/microearn-data-cleaner)
+
 ## AI Agent Integration
 
 MicroEarn Actors can be accessed through Apify's API and compatible MCP integrations.
@@ -156,14 +232,15 @@ Actor identifiers:
 
 ## Workflow Automation
 
-Potential integration platforms:
-
-- n8n
-- Make
-- Zapier
-- Python
-- JavaScript
-- MCP-compatible AI agents
+| Integration | Status |
+|---|---|
+| Apify REST API via CLI | Tested |
+| n8n Data Cleaner workflow | Tested |
+| Python | Integration example available |
+| JavaScript | REST API compatible |
+| Make | Potential integration |
+| Zapier | Potential integration |
+| MCP-compatible AI agents | Available through Apify MCP, external discovery not yet verified |
 
 ## Use Cases
 
@@ -192,6 +269,16 @@ Official Apify API documentation:
 
 https://docs.apify.com/api/v2
 
+Official n8n documentation:
+
+https://docs.n8n.io/
+
+## Feedback and Support
+
+Feedback, integration requests and suggestions are welcome.
+
+Use the Issues section of this repository to report integration problems or request additional workflow examples.
+
 ## License
 
 Integration examples in this repository are provided under the MIT License.
@@ -201,3 +288,4 @@ The underlying MicroEarn processing engines are proprietary and are not included
 ---
 
 **MicroEarn — Small tools for automated workflows.**
+
