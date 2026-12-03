@@ -1,3 +1,4 @@
+
 # MicroEarn API Toolkit
 
 Pay-per-use APIs for developers, AI agents and automated workflows.
@@ -5,6 +6,12 @@ Pay-per-use APIs for developers, AI agents and automated workflows.
 MicroEarn provides lightweight cloud-based tools for document extraction, data cleaning, image processing and audio conversion.
 
 No external AI API required.
+
+## Quick Access
+
+- [Explore MicroEarn APIs on Apify](https://apify.com/microearn)
+- [Open the public Postman collection](https://www.postman.com/airanrossicoach-1340579/workspace/microearn-api-toolkit/collection/60711897-ad74b16f-80fd-46aa-9043-96da237a8d4b)
+- [Download n8n workflow templates](#ready-to-use-n8n-workflows)
 
 ## Available APIs
 
@@ -27,6 +34,73 @@ An additional $0.001 startup fee applies per run at the standard memory configur
 - No external AI dependencies
 - AI agent and workflow integration
 - Four tested n8n workflow templates
+- Public Postman collection with 12 API requests
+- Secure credential configuration
+- Tested API integrations
+
+## Postman Collection
+
+Explore and test all four MicroEarn APIs using our public Postman collection.
+
+[Open MicroEarn API Toolkit in Postman](https://www.postman.com/airanrossicoach-1340579/workspace/microearn-api-toolkit/collection/60711897-ad74b16f-80fd-46aa-9043-96da237a8d4b)
+
+The collection is publicly accessible and can be viewed without signing in.
+
+It includes four API folders, each containing three requests:
+
+1. Start processing
+2. Check run status
+3. Retrieve OUTPUT
+
+### Postman setup
+
+1. Open the public collection.
+2. Sign in to your Postman account.
+3. Import or fork the collection into your own workspace.
+4. Create an Apify API token with the required permissions.
+5. Store your token securely in Postman Local Vault.
+6. Configure a local environment variable named `apify_token` with the value `{{vault:apify_token}}`.
+7. Restrict the Vault secret to `https://api.apify.com`.
+8. Select your local testing environment.
+9. Execute the requests manually in the correct order.
+
+Never publish or share your personal API token.
+
+The public collection does not require the publisher's credentials. Each user must configure their own Apify credentials.
+
+### Verified Postman integration tests
+
+All four APIs were successfully executed through Postman on December 3, 2026.
+
+| API | Test | Result |
+|---|---|---|
+| PDF Extractor | Extract text from a one-page PDF | Passed |
+| Data Cleaner | Clean four CSV rows and return JSON | Passed |
+| Image Converter | Convert and resize an image to WebP | Passed |
+| Audio Converter | Convert WAV audio to MP3 | Passed |
+
+### Postman test results
+
+| Metric | Result |
+|---|---|
+| PDF pages processed | 1 |
+| PDF pages charged | 1 |
+| Data input rows | 4 |
+| Data output rows | 2 |
+| Duplicate rows removed | 1 |
+| Empty rows removed | 1 |
+| Image output format | WebP |
+| Image output dimensions | 50 x 25 pixels |
+| Image input size | 189 bytes |
+| Image output size | 82 bytes |
+| Audio output format | MP3 |
+| Audio sample rate | 44,100 Hz |
+| Audio channels | Stereo |
+| Audio minutes charged | 1 |
+
+These results are based on synthetic sample inputs and demonstrate successful API execution, not guaranteed performance or compression ratios for all files.
+
+The collection is free. Apify API usage may incur charges.
 
 ## Ready-to-use n8n Workflows
 
@@ -180,7 +254,7 @@ print(result)
 
 ### Verified API response
 
-The REST workflow was successfully tested on December 2, 2026, using the authenticated Apify CLI.
+The REST workflow was successfully tested on December 2, 2026, using the authenticated Apify CLI, and on December 3, 2026, using Postman.
 
 ```json
 {
@@ -235,11 +309,18 @@ Actor identifiers:
 - microearn/microearn-image-factory
 - microearn/microearn-audio-factory
 
+MicroEarn provides specialized processing tools that AI agents can call without requiring additional external AI APIs for the underlying processing tasks.
+
 ## Integration Status
 
 | Integration | Status |
 |---|---|
 | Apify REST API via CLI | Tested with Data Cleaner |
+| Postman public collection | Published and publicly accessible |
+| Postman Data Cleaner | Tested |
+| Postman PDF Extractor | Tested |
+| Postman Image Converter | Tested |
+| Postman Audio Converter | Tested |
 | n8n Data Cleaner | Tested |
 | n8n PDF Extractor | Tested |
 | n8n Image Converter | Tested |
@@ -287,17 +368,35 @@ Actor identifiers:
 ## Limitations
 
 - PDF extraction: text-based PDFs, no OCR, maximum 200 pages and 20 MB.
+- PDF table extraction is heuristic and may require additional validation.
 - Image processing: JPEG, PNG and WebP, up to 10 images per batch.
 - Audio processing: maximum 10 MB and 120 seconds.
 - Image, audio and PDF files are supplied as Base64 input.
 - OGG Opus output uses a 48 kHz sample rate.
 - Lossy media conversion may reduce quality.
+- Partial audio minutes are rounded up to the next whole minute.
 - Review Apify's storage and retention policies before submitting sensitive information.
 - Use only files and data you are authorized to process.
+
+## Security and Cost Control
+
+- Use your own Apify API credentials.
+- Store credentials in a local Vault or secure credential manager.
+- Never commit API tokens to GitHub.
+- Never publish private run identifiers, storage identifiers or signed output URLs.
+- Configure maximum charge limits before executing requests.
+- Verify run status before retrieving results.
+- Validate the returned JSON processing status.
+- Avoid submitting confidential or sensitive files without reviewing applicable storage and privacy policies.
+- Test integrations with synthetic data before production use.
 
 ## Documentation
 
 Visit the individual Actor pages for input schemas, pricing, documentation and support.
+
+MicroEarn public Postman collection:
+
+https://www.postman.com/airanrossicoach-1340579/workspace/microearn-api-toolkit/collection/60711897-ad74b16f-80fd-46aa-9043-96da237a8d4b
 
 Official Apify API documentation:
 
@@ -306,6 +405,10 @@ https://docs.apify.com/api/v2
 Official n8n documentation:
 
 https://docs.n8n.io/
+
+Official Postman documentation:
+
+https://learning.postman.com/
 
 ## Feedback and Support
 
