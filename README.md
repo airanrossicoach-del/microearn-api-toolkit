@@ -3,7 +3,7 @@
 
 Pay-per-use APIs for developers, AI agents and automated workflows.
 
-MicroEarn provides lightweight cloud-based tools for document extraction, data cleaning, image processing and audio conversion.
+MicroEarn provides lightweight cloud-based tools for document extraction, data cleaning, image processing, audio conversion, audio transcription, video conversion and Base64 encoding and decoding.
 
 No external AI API required.
 
@@ -21,6 +21,9 @@ No external AI API required.
 | [CSV & JSON Data Cleaner](https://apify.com/microearn/microearn-data-cleaner) | Deduplication, normalization and conversion | $0.50 / 1,000 rows |
 | [Image Converter & Compressor](https://apify.com/microearn/microearn-image-factory) | JPEG, PNG and WebP processing | $2 / 1,000 images |
 | [Audio Converter](https://apify.com/microearn/microearn-audio-factory) | MP3, WAV, FLAC and OGG Opus conversion | $3 / 1,000 started minutes |
+| [Audio Transcription](https://apify.com/microearn/microearn-audio-transcription) | Multilingual speech-to-text with timestamps | $5 / 1,000 started minutes |
+| [Video Converter](https://apify.com/microearn/microearn-video-converter) | Video conversion, compression and audio extraction | $10 / 1,000 started minutes |
+| [Base64 Converter](https://apify.com/microearn/microearn-base64-converter) | Base64 encoding, decoding and SHA-256 | $2 / 1,000 files |
 
 An additional $0.001 startup fee applies per run at the standard memory configuration. Check individual Actor pricing pages for current rates.
 
@@ -33,14 +36,14 @@ An additional $0.001 startup fee applies per run at the standard memory configur
 - Cloud-based execution
 - No external AI dependencies
 - AI agent and workflow integration
-- Four tested n8n workflow templates
+- Seven tested n8n workflow templates
 - Public Postman collection with 12 API requests
 - Secure credential configuration
 - Tested API integrations
 
 ## Postman Collection
 
-Explore and test all four MicroEarn APIs using our public Postman collection.
+Explore and test four of the seven MicroEarn APIs using our public Postman collection. Three additional integrations are pending.
 
 [Open MicroEarn API Toolkit in Postman](https://www.postman.com/airanrossicoach-1340579/workspace/microearn-api-toolkit/collection/60711897-ad74b16f-80fd-46aa-9043-96da237a8d4b)
 
@@ -104,7 +107,7 @@ The collection is free. Apify API usage may incur charges.
 
 ## Ready-to-use n8n Workflows
 
-All four workflows were successfully executed on a self-hosted n8n instance on December 2, 2026.
+All seven workflows passed sample execution tests on a self-hosted n8n instance between December 2 and 4, 2026.
 
 The templates are free to download. Apify API usage may incur charges.
 
@@ -114,6 +117,9 @@ The templates are free to download. Apify API usage may incur charges.
 | PDF Text & Table Extractor | [Download JSON](https://raw.githubusercontent.com/airanrossicoach-del/microearn-api-toolkit/main/microearn-pdf-extractor-n8n.json) | Passed |
 | Image Converter & Compressor | [Download JSON](https://raw.githubusercontent.com/airanrossicoach-del/microearn-api-toolkit/main/microearn-image-factory-n8n.json) | Passed |
 | Audio Converter | [Download JSON](https://raw.githubusercontent.com/airanrossicoach-del/microearn-api-toolkit/main/microearn-audio-factory-n8n.json) | Passed |
+| Audio Transcription | [Download JSON](https://raw.githubusercontent.com/airanrossicoach-del/microearn-api-toolkit/main/microearn-audio-transcription-n8n.json) | Passed |
+| Video Converter | [Download JSON](https://raw.githubusercontent.com/airanrossicoach-del/microearn-api-toolkit/main/microearn-video-converter-n8n.json) | Passed |
+| Base64 Converter | [Download JSON](https://raw.githubusercontent.com/airanrossicoach-del/microearn-api-toolkit/main/microearn-base64-converter-n8n.json) | Passed |
 
 Save the JSON file locally before importing it into n8n.
 
@@ -123,6 +129,8 @@ Save the JSON file locally before importing it into n8n.
 Manual Trigger
     |
 Run MicroEarn Actor
+    |
+Wait for Completion (newer workflows)
     |
 Validate Run
     |
@@ -141,7 +149,7 @@ Validate Result
    - Name: Authorization
    - Value: Bearer YOUR_APIFY_TOKEN
    - Allowed domain: api.apify.com
-6. Assign the credential to both HTTP Request nodes.
+6. Assign the credential to every HTTP Request node (two or three, depending on the workflow).
 7. Execute the workflow manually.
 
 Each workflow includes synthetic sample input for testing.
@@ -158,6 +166,9 @@ Never include API tokens directly in exported workflow files.
 | PDF Extractor | 5/5 | Passed |
 | Image Converter | 5/5 | Passed |
 | Audio Converter | 5/5 | Passed |
+| Audio Transcription | 6/6 | Passed |
+| Video Converter | 6/6 | Passed |
+| Base64 Converter | 6/6 | Passed |
 
 ### Data Cleaner test details
 
@@ -174,12 +185,12 @@ These results demonstrate successful sample executions, not guaranteed performan
 
 ### Pricing and safety
 
-- All four templates are free.
+- All seven templates are free.
 - Apify usage may incur charges.
 - Configured maximum charge: $0.05 per execution.
 - Manual execution by default.
 - No external AI API required.
-- Runs exceeding the 60-second waiting period require status polling.
+- The three newest workflows include an additional status request, allowing up to 120 seconds of API waiting. Longer runs require further polling of the existing run ID.
 - Review your Apify usage and billing limits before running production workloads.
 - Review storage and retention policies before submitting sensitive information.
 
@@ -308,6 +319,9 @@ Actor identifiers:
 - microearn/microearn-data-cleaner
 - microearn/microearn-image-factory
 - microearn/microearn-audio-factory
+- microearn/microearn-audio-transcription
+- microearn/microearn-video-converter
+- microearn/microearn-base64-converter
 
 MicroEarn provides specialized processing tools that AI agents can call without requiring additional external AI APIs for the underlying processing tasks.
 
@@ -325,6 +339,12 @@ MicroEarn provides specialized processing tools that AI agents can call without 
 | n8n PDF Extractor | Tested |
 | n8n Image Converter | Tested |
 | n8n Audio Converter | Tested |
+| n8n Audio Transcription | Sample execution passed |
+| n8n Video Converter | Sample execution passed |
+| n8n Base64 Converter | Sample execution passed |
+| Postman Audio Transcription | Pending |
+| Postman Video Converter | Pending |
+| Postman Base64 Converter | Pending |
 | Python | Integration example available |
 | JavaScript | REST API compatible |
 | Make | Potential integration |
@@ -366,6 +386,11 @@ MicroEarn provides specialized processing tools that AI agents can call without 
 - Audio compression
 
 ## Limitations
+
+- Audio transcription: maximum 10 MiB and 120 seconds.
+- Video conversion: maximum 6 MiB and 60 seconds.
+- Base64 conversion: maximum decoded size 5 MiB.
+- New workflow tests verify successful sample execution, not transcription accuracy or long-running performance.
 
 - PDF extraction: text-based PDFs, no OCR, maximum 200 pages and 20 MB.
 - PDF table extraction is heuristic and may require additional validation.
