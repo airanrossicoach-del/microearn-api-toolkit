@@ -11,7 +11,7 @@
         -180
       ],
       "parameters": {
-        "content": "## Image conversion with MicroEarn\nCreate an Apify Header Auth credential: Authorization = Bearer YOUR_APIFY_TOKEN. Restrict to api.apify.com and select it in both HTTP nodes. Never embed tokens.\n\nRun the included synthetic PNG or replace images with raw Base64 JPEG, PNG or WebP images (up to 10). Set outputFormat, quality and maxSide.\n\nTemplate is free; Actor usage may incur charges ($0.002/image plus $0.001 startup at standard memory). Sample limit: $0.05. Runs exceeding 60 seconds require polling. Review storage retention before uploading sensitive files.",
+        "content": "## Image conversion with MicroEarn\nCreate an Apify Header Auth credential: Authorization = Bearer YOUR_APIFY_TOKEN. Restrict to api.apify.com and select it in both HTTP nodes. Never embed tokens.\n\nRun the included synthetic PNG or replace images with raw Base64 JPEG, PNG or WebP images (up to 10). Set outputFormat, quality and maxSide.\n\nTemplate is free; Actor usage may incur charges ($0.0008/image plus $0.0005 startup at standard memory). Sample limit: $0.05. Runs exceeding 60 seconds require polling. Review storage retention before uploading sensitive files.",
         "width": 440,
         "height": 520
       }

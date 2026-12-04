@@ -11,7 +11,7 @@
         -180
       ],
       "parameters": {
-        "content": "## Audio conversion with MicroEarn\nCreate an Apify Header Auth credential: Authorization = Bearer YOUR_APIFY_TOKEN. Restrict to api.apify.com and select it in both HTTP nodes. Never embed tokens.\n\nRun the included synthetic WAV or replace audioBase64 with your own raw Base64 audio. Set inputFormat, outputFormat, sampleRate, channels and bitrate. Supports WAV, MP3, FLAC and OGG Opus (48 kHz). Maximum 10 MB and 120 seconds.\n\nTemplate is free; Actor usage may incur charges ($0.003 per started minute plus $0.001 startup at standard memory). Sample limit: $0.05. Runs exceeding 60 seconds require polling. Review storage retention before uploading sensitive files.",
+        "content": "## Audio conversion with MicroEarn\nCreate an Apify Header Auth credential: Authorization = Bearer YOUR_APIFY_TOKEN. Restrict to api.apify.com and select it in both HTTP nodes. Never embed tokens.\n\nRun the included synthetic WAV or replace audioBase64 with your own raw Base64 audio. Set inputFormat, outputFormat, sampleRate, channels and bitrate. Supports WAV, MP3, FLAC and OGG Opus (48 kHz). Maximum 10 MB and 120 seconds.\n\nTemplate is free; Actor usage may incur charges ($0.0015 per started minute plus $0.0005 startup at standard memory). Sample limit: $0.05. Runs exceeding 60 seconds require polling. Review storage retention before uploading sensitive files.",
         "width": 440,
         "height": 520
       }

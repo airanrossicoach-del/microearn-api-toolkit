@@ -11,7 +11,7 @@
         -180
       ],
       "parameters": {
-        "content": "## PDF extraction with MicroEarn\nCreate an Apify Header Auth credential: Authorization = Bearer YOUR_APIFY_TOKEN. Restrict to api.apify.com and select it in both HTTP nodes. Never embed tokens.\n\nRun the included synthetic PDF or replace pdfBase64 with your own raw Base64 PDF. Text-based PDFs only; no OCR. Maximum 20 MB and 200 pages.\n\nTemplate is free; Actor usage may incur charges ($0.005/page plus $0.001 startup at standard memory). Sample limit: $0.05. Runs exceeding 60 seconds require polling. Review storage retention before uploading sensitive files.",
+        "content": "## PDF extraction with MicroEarn\nCreate an Apify Header Auth credential: Authorization = Bearer YOUR_APIFY_TOKEN. Restrict to api.apify.com and select it in both HTTP nodes. Never embed tokens.\n\nRun the included synthetic PDF or replace pdfBase64 with your own raw Base64 PDF. Text-based PDFs only; no OCR. Maximum 20 MB and 200 pages.\n\nTemplate is free; Actor usage may incur charges ($0.0003/page plus $0.0005 startup at standard memory). Sample limit: $0.05. Runs exceeding 60 seconds require polling. Review storage retention before uploading sensitive files.",
         "width": 440,
         "height": 520
       }

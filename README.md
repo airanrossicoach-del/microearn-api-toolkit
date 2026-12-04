@@ -17,15 +17,15 @@ No external AI API required.
 
 | API | Features | Pricing |
 |---|---|---|
-| [PDF Text & Table Extractor](https://apify.com/microearn/microearn-pdf-intelligence) | Text, tables, links and metadata extraction | $5 / 1,000 pages |
-| [CSV & JSON Data Cleaner](https://apify.com/microearn/microearn-data-cleaner) | Deduplication, normalization and conversion | $0.50 / 1,000 rows |
-| [Image Converter & Compressor](https://apify.com/microearn/microearn-image-factory) | JPEG, PNG and WebP processing | $2 / 1,000 images |
-| [Audio Converter](https://apify.com/microearn/microearn-audio-factory) | MP3, WAV, FLAC and OGG Opus conversion | $3 / 1,000 started minutes |
+| [PDF Text & Table Extractor](https://apify.com/microearn/microearn-pdf-intelligence) | Text, tables, links and metadata extraction | $0.30 / 1,000 pages |
+| [CSV & JSON Data Cleaner](https://apify.com/microearn/microearn-data-cleaner) | Deduplication, normalization and conversion | $0.10 / 1,000 rows |
+| [Image Converter & Compressor](https://apify.com/microearn/microearn-image-factory) | JPEG, PNG and WebP processing | $0.80 / 1,000 images |
+| [Audio Converter](https://apify.com/microearn/microearn-audio-factory) | MP3, WAV, FLAC and OGG Opus conversion | $1.50 / 1,000 started minutes |
 | [Audio Transcription](https://apify.com/microearn/microearn-audio-transcription) | Multilingual speech-to-text with timestamps | $5 / 1,000 started minutes |
 | [Video Converter](https://apify.com/microearn/microearn-video-converter) | Video conversion, compression and audio extraction | $10 / 1,000 started minutes |
-| [Base64 Converter](https://apify.com/microearn/microearn-base64-converter) | Base64 encoding, decoding and SHA-256 | $2 / 1,000 files |
+| [Base64 Converter](https://apify.com/microearn/microearn-base64-converter) | Base64 encoding, decoding and SHA-256 | $1.00 / 1,000 files |
 
-An additional $0.001 startup fee applies per run at the standard memory configuration. Check individual Actor pricing pages for current rates.
+Startup fee per run: $0.0005 for PDF, Data Cleaner, Image, Audio Converter and Base64; $0.001 for Audio Transcription and Video Converter, at standard memory. Check individual Actor pricing pages for current rates.
 
 ## Features
 
