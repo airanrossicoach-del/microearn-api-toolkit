@@ -450,3 +450,26 @@ The underlying MicroEarn processing engines are proprietary and are not included
 ---
 
 **MicroEarn — Small tools for automated workflows.**
+
+
+## MCP Integration
+
+MicroEarn is registered in the official MCP Registry.
+
+- Server: `io.github.airanrossicoach-del/microearn`
+- Version: 1.0.0
+- Transport: Streamable HTTP
+- Authentication: Your own Apify credentials
+- Pricing: Pay per use
+
+### Remote MCP endpoint
+
+```
+https://mcp.apify.com?tools=microearn/microearn-pdf-intelligence,microearn/microearn-data-cleaner,microearn/microearn-image-factory,microearn/microearn-audio-factory,microearn/microearn-audio-transcription,microearn/microearn-video-converter,microearn/microearn-base64-converter
+```
+
+Connect using a compatible MCP client and your own
+Apify account. Usage charges apply according to
+the published Actor pricing.
+
+[Official MCP Registry](https://registry.modelcontextprotocol.io/)
