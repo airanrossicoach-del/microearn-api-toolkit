@@ -37,13 +37,13 @@ An additional $0.001 startup fee applies per run at the standard memory configur
 - No external AI dependencies
 - AI agent and workflow integration
 - Seven tested n8n workflow templates
-- Public Postman collection with 12 API requests
+- Public Postman collection with 21 API requests
 - Secure credential configuration
 - Tested API integrations
 
 ## Postman Collection
 
-Explore and test four of the seven MicroEarn APIs using our public Postman collection. Three additional integrations are pending.
+Explore all seven MicroEarn APIs using our public Postman collection, with 21 API requests across seven integrations.
 
 [Open MicroEarn API Toolkit in Postman](https://www.postman.com/airanrossicoach-1340579/workspace/microearn-api-toolkit/collection/60711897-ad74b16f-80fd-46aa-9043-96da237a8d4b)
 
@@ -73,7 +73,7 @@ The public collection does not require the publisher's credentials. Each user mu
 
 ### Verified Postman integration tests
 
-All four APIs were successfully executed through Postman on December 3, 2026.
+The first four APIs were successfully executed through Postman on December 3, 2026. The three additional integrations were published on December 4, 2026; functional Postman testing remains pending.
 
 | API | Test | Result |
 |---|---|---|
@@ -342,9 +342,9 @@ MicroEarn provides specialized processing tools that AI agents can call without 
 | n8n Audio Transcription | Sample execution passed |
 | n8n Video Converter | Sample execution passed |
 | n8n Base64 Converter | Sample execution passed |
-| Postman Audio Transcription | Pending |
-| Postman Video Converter | Pending |
-| Postman Base64 Converter | Pending |
+| Postman Audio Transcription | Published; functional test pending |
+| Postman Video Converter | Published; functional test pending |
+| Postman Base64 Converter | Published; functional test pending |
 | Python | Integration example available |
 | JavaScript | REST API compatible |
 | Make | Potential integration |
