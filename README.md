@@ -476,3 +476,34 @@ Apify account. Usage charges apply according to
 the published Actor pricing.
 
 [Official MCP Registry](https://registry.modelcontextprotocol.io/)
+
+## Universal File Processing Automation
+
+Process multiple file formats through a single n8n integration
+with seven MicroEarn APIs.
+
+[Download the universal n8n workflow](microearn-universal-file-processing-n8n.json)
+
+### Features
+
+- Automatic routing by file format and operation.
+- Seven integrated file-processing APIs.
+- Asynchronous submission and result retrieval.
+- Authenticated webhooks.
+- Input validation and HTTP 400 error responses.
+- Configurable Apify charge limit.
+- Execution data retention disabled.
+
+### Setup
+
+1. Import the workflow into n8n.
+2. Configure separate Header Auth credentials for Apify and incoming webhooks.
+3. Restrict the Apify token to the seven MicroEarn Actors and their run storage.
+4. Test with synthetic files before activating.
+
+Designed for a single trusted caller, not multi-tenant use.
+PDF processing is currently restricted to synthetic test documents.
+Reported platform usage and charged events may update after completion.
+The Actor charge limit is not an infrastructure cost limit.
+
+All seven API integrations have passed functional smoke tests.
