@@ -8,11 +8,19 @@
     "id": "1480647198",
     "subfolder": "mcp"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://mcp.apify.com?tools=microearn/microearn-pdf-intelligence,microearn/microearn-data-cleaner,microearn/microearn-image-factory,microearn/microearn-audio-factory,microearn/microearn-audio-transcription,microearn/microearn-video-converter,microearn/microearn-base64-converter"
+    }
+  ],
+  "title": "MicroEarn API Toolkit",
+  "websiteUrl": "https://apify.com/microearn",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/airanrossicoach-del/microearn-api-toolkit/main/assets/microearn-logo.png",
+      "mimeType": "image/png"
     }
   ]
 }
