@@ -1,6 +1,9 @@
 
 # MicroEarn API Toolkit
 
+[![mcptry](https://mcptry.com/badge/io.github.airanrossicoach-del/microearn)](https://mcptry.com/servers/io.github.airanrossicoach-del/microearn)
+
+
 Pay-per-use APIs for developers, AI agents and automated workflows.
 
 MicroEarn provides lightweight cloud-based tools for document extraction, data cleaning, image processing, audio conversion, audio transcription, video conversion and Base64 encoding and decoding.
