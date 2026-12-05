@@ -1,0 +1,508 @@
+{
+  "name": "MicroEarn – Universal File Processing Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "microearn-submit",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Submit file",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        32,
+        368
+      ],
+      "id": "e310d7e9-923a-4731-a144-25b85f96d36c"
+    },
+    {
+      "parameters": {
+        "jsCode": "const b=$json.body;\nif(!b || typeof b!=='object' || Array.isArray(b)) throw new Error('Expected JSON body');\nconst f=String(b.format||'').toLowerCase(); const op=b.operation||'auto';\nconst s=b.fileBase64;\nif(typeof s!=='string'||!s.length||s.length>27962028||! /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(s)) throw new Error('Expected standard padded Base64');\nconst raw=Buffer.from(s,'base64'); if(raw.toString('base64')!==s) throw new Error('Noncanonical Base64');\nconst MiB=1048576; let actor,payload,limit,memory=512,timeout=120;\nconst pick=(v,allowed,def)=>{v=v??def;if(!allowed.includes(v))throw new Error('Unsupported option');return v;};\nconst audio=['wav','mp3','flac','ogg'], video=['mp4','mov','mkv','webm'];\nif(op==='encode'||op==='decode'){actor='base64-converter';limit=5*MiB;memory=256;timeout=60;let variant=pick(b.variant,['standard','urlsafe'],'standard');let content=s;if(op==='decode'){content=raw.toString('utf8');if(!/^[A-Za-z0-9+/_-]+={0,2}$/.test(content))throw new Error('Expected a file containing Base64 text');limit=Math.ceil(5*MiB/3)*4;}payload={content,operation:op,variant,inputFormat:'base64'};}\nelse if(f==='pdf'&&['auto','extract'].includes(op)){if(b.syntheticTest!==true)throw new Error('PDF currently restricted to synthetic test documents');if(raw.subarray(0,5).toString()!=='%PDF-')throw new Error('Invalid PDF signature');actor='pdf-intelligence';limit=20*MiB;payload={pdfBase64:s};}\nelse if(['csv','json'].includes(f)&&['auto','clean'].includes(op)){actor='data-cleaner';limit=5*MiB;let content=raw.toString('utf8');if(!Buffer.from(content).equals(raw))throw new Error('Expected UTF-8');if(f==='json'&&!Array.isArray(JSON.parse(content)))throw new Error('Expected JSON array');payload={content,inputFormat:f,outputFormat:pick(b.outputFormat,['csv','json'],'json')};}\nelse if(['jpg','jpeg','png','webp'].includes(f)&&['auto','convert'].includes(op)){actor='image-factory';limit=5*MiB;payload={images:[s],outputFormat:pick(b.outputFormat,['jpeg','png','webp'],'webp'),quality:85,maxSide:1600};}\nelse if(audio.includes(f)&&['auto','convert','transcribe'].includes(op)){limit=10*1000000;if(op==='transcribe'){actor='audio-transcription';memory=1024;timeout=180;payload={audioBase64:s,inputFormat:f,language:pick(b.language,['auto','it','en','es','fr','de','pt'],'auto')};}else{actor='audio-factory';payload={audioBase64:s,inputFormat:f,outputFormat:pick(b.outputFormat,audio,'mp3'),sampleRate:44100,channels:2,bitrate:128};}}\nelse if(video.includes(f)&&['auto','convert'].includes(op)){actor='video-converter';limit=6*MiB;memory=1024;timeout=180;payload={videoBase64:s,inputFormat:f,outputFormat:pick(b.outputFormat,[...video,'mp3'],'mp4'),height:720,quality:28};}\nelse throw new Error('Unsupported format or operation; use explicit encode for generic files');\nif(raw.length>limit)throw new Error('File exceeds workflow size limit');\nreturn [{json:{actor,payload,memory,timeout}}];"
+      },
+      "name": "Validate and route",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        272,
+        368
+      ],
+      "id": "9b5d3f7f-7bea-4d8d-9d9f-923cd9297a28",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://api.apify.com/v2/acts/microearn~microearn-' + $json.actor + '/runs' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "waitForFinish",
+              "value": "0"
+            },
+            {
+              "name": "maxTotalChargeUsd",
+              "value": "0.05"
+            },
+            {
+              "name": "memory",
+              "value": "={{ $json.memory }}"
+            },
+            {
+              "name": "timeout",
+              "value": "={{ $json.timeout }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.payload) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "name": "Start Actor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        512,
+        368
+      ],
+      "id": "1cb1d363-4862-4c57-a49e-693200f44dd1",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const d=$json.data; if(!d?.id)return [{json:{httpStatus:502,status:'submission_unconfirmed',message:'Do not automatically retry; inspect Apify runs first.'}}]; return [{json:{httpStatus:202,status:d.status,runId:d.id,maxTotalChargeUsd:0.05}}];"
+      },
+      "name": "Submission receipt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        752,
+        368
+      ],
+      "id": "e59585c1-ea84-476d-b1a4-43b0c9739953"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": "={{ $json.httpStatus || 200 }}"
+        }
+      },
+      "name": "Return run ID",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        992,
+        368
+      ],
+      "id": "ae583c19-f432-4d6a-bb0d-c84354f1e12e"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "microearn-result",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Check result",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        32,
+        768
+      ],
+      "id": "5ce0e471-f22c-4f77-8a15-fb1e1d46e2f2"
+    },
+    {
+      "parameters": {
+        "jsCode": "const id=$json.body?.runId; if(typeof id!=='string'||! /^[A-Za-z0-9]{17}$/.test(id))throw new Error('Invalid run ID'); return [{json:{runId:id}}];"
+      },
+      "name": "Validate run ID",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        272,
+        768
+      ],
+      "id": "d983e571-486b-42e3-877d-9c445659c341",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "url": "={{ 'https://api.apify.com/v2/actor-runs/' + $json.runId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "name": "Get run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        512,
+        768
+      ],
+      "id": "9a0fd94a-8dc6-4458-8732-48ea5f942c93",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const d=$json.data; const ids=['pIQoqTRLL9NEc28db','Zx3OsPDcBHZt2nbah','p5UNqsdfD7OXjDKkb','dKJ9wHh0ujF6OfMtF','pFEkSB1AenE7TKHZ8','aWlvgxvqFVJiaHcA0','mWot94kvjGBZ7QoJy']; if(!d||!ids.includes(d.actId))return [{json:{ready:false,httpStatus:404,status:'not_found'}}]; return [{json:{ready:d.status==='SUCCEEDED',httpStatus:['READY','RUNNING','TIMING-OUT','ABORTING'].includes(d.status)?202:200,status:d.status,runId:d.id,storeId:d.defaultKeyValueStoreId,platformUsageUsd:d.usageTotalUsd??null,chargedEvents:d.chargedEventCounts??null}}];"
+      },
+      "name": "Check run state",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        752,
+        768
+      ],
+      "id": "b57608dd-40db-4bac-9991-31ec9722a472"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "08766eaa-5d25-48fc-af15-1456fc109879",
+              "leftValue": "={{ $json.ready }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Succeeded?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        992,
+        768
+      ],
+      "id": "1786a16a-e0b8-4208-8e3d-3da2f0669526"
+    },
+    {
+      "parameters": {
+        "url": "={{ 'https://api.apify.com/v2/key-value-stores/' + $json.storeId + '/records/OUTPUT' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "name": "Fetch output",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1232,
+        688
+      ],
+      "id": "82a00929-e76d-410a-bf6d-46318f7d4d2a",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const r=$('Check run state').first().json; return [{json:{httpStatus:$json.status==='ok'?200:502,runId:r.runId,status:$json.status==='ok'?'ok':'output_error',platformUsageUsd:r.platformUsageUsd,chargedEvents:r.chargedEvents,result:$json.status==='ok'?$json:null}}];"
+      },
+      "name": "Result envelope",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1472,
+        688
+      ],
+      "id": "014c114a-fe6d-49c3-bbaa-fdee0e301fc3"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": "={{ $json.httpStatus || 200 }}"
+        }
+      },
+      "name": "Return output",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1712,
+        688
+      ],
+      "id": "ba015843-b78f-496d-8eaa-e63d5b13cb0c"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": "={{ $json.httpStatus || 200 }}"
+        }
+      },
+      "name": "Return run state",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1232,
+        928
+      ],
+      "id": "d4a76a64-439b-42e0-8fe9-97d473959585"
+    },
+    {
+      "parameters": {
+        "content": "## Setup and security\nCreate separate Header Auth credentials for incoming webhooks and Apify (Authorization: Bearer YOUR_TOKEN). Restrict Apify token to these seven Actors and their run storage. Use a single trusted caller per deployment: run IDs are not bound to individual callers. Keep webhooks private, use HTTPS and disable execution payload retention. Do not activate until tested.\n\nWebhook credential: Header Auth, name X-MicroEarn-Key, value a strong random secret. Apify credential: Header Auth, name Authorization, value Bearer YOUR_TOKEN. Assign credentials to both webhook nodes and all three HTTP Request nodes. Do not share the webhook key. Any holder can retrieve permitted runs by ID.",
+        "height": 300,
+        "width": 600
+      },
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d3217823-1a0d-4ad4-8e2e-0def4a3bb9f0"
+    },
+    {
+      "parameters": {
+        "content": "## Submit a file\nPOST JSON to microearn-submit with format, fileBase64 (standard padded Base64), operation (auto, extract, clean, convert, transcribe, encode, decode). Optional outputFormat, language, variant. PDF syntheticTest:true only. One file per request. Returns a run ID. No automatic POST retry. Actor validates actual content and duration.",
+        "height": 300,
+        "width": 620
+      },
+      "name": "Submit instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        640,
+        0
+      ],
+      "id": "3927faf3-56f8-48d3-8635-3fc98a8eb72a"
+    },
+    {
+      "parameters": {
+        "content": "## Retrieve results\nPOST {\"runId\":\"...\"} to microearn-result using the same webhook credential. Poll every 5–10 seconds until terminal status; stop after 4 minutes. HTTP 202 means pending. Platform usage is not the final customer charge. Actor charge cap $0.05 is not an infrastructure cost cap. Base64 results remain JSON; decode locally if needed.\n\nUsage and charged event counts are provisional and may update after completion. A 404 may also indicate an upstream lookup failure. HTTP 400 indicates invalid input. HTTP 502 on submission means the outcome is uncertain; inspect Apify before retrying.",
+        "height": 260,
+        "width": 700
+      },
+      "name": "Polling instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        32,
+        1088
+      ],
+      "id": "50591d14-21bd-4857-8a01-7a87c6f4c640"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"status\": \"error\",\n  \"error\": \"invalid_request\",\n  \"message\": \"Invalid file, format, operation or parameters.\"\n}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        544,
+        512
+      ],
+      "id": "50261945-b576-4a0e-b8e1-58bb6e5f20e9",
+      "name": "Return validation error"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"status\": \"error\",\n  \"error\": \"invalid_run_id\",\n  \"message\": \"A valid run ID is required.\"\n}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        544,
+        912
+      ],
+      "id": "6f8ff564-ec63-47b5-924c-caee55b34a3c",
+      "name": "Return invalid run ID"
+    }
+  ],
+  "connections": {
+    "Submit file": {
+      "main": [
+        [
+          {
+            "node": "Validate and route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate and route": {
+      "main": [
+        [
+          {
+            "node": "Start Actor",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return validation error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start Actor": {
+      "main": [
+        [
+          {
+            "node": "Submission receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Submission receipt": {
+      "main": [
+        [
+          {
+            "node": "Return run ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check result": {
+      "main": [
+        [
+          {
+            "node": "Validate run ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate run ID": {
+      "main": [
+        [
+          {
+            "node": "Get run",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return invalid run ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get run": {
+      "main": [
+        [
+          {
+            "node": "Check run state",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check run state": {
+      "main": [
+        [
+          {
+            "node": "Succeeded?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch output": {
+      "main": [
+        [
+          {
+            "node": "Result envelope",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Result envelope": {
+      "main": [
+        [
+          {
+            "node": "Return output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Succeeded?": {
+      "main": [
+        [
+          {
+            "node": "Fetch output",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return run state",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveExecutionProgress": false,
+    "saveManualExecutions": false,
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  }
+}
